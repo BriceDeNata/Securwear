@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SecurWear app prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E4EEEC;--sc:#F1F6F5;--card:#fff;--ink:#12343B;--mut:#44636A;--teal:#1B7F79;--amber:#F0A53A;--onA:#2A1A00;--red:#C8372D;--line:#CFE0DE;--onT:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081619;--sc:#0F2327;--card:#17343A;--ink:#EAF4F3;--mut:#B5CDCB;--teal:#4FC3BB;--amber:#F5B85A;--red:#FF7A6E;--line:#2C4E54;--onT:#06201E}}
+:root[data-theme="dark"]{--bg:#081619;--sc:#0F2327;--card:#17343A;--ink:#EAF4F3;--mut:#B5CDCB;--teal:#4FC3BB;--amber:#F5B85A;--red:#FF7A6E;--line:#2C4E54;--onT:#06201E}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-size:1.125rem;display:grid;place-items:center}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.phone{width:min(390px,100%);height:min(820px,100%);background:var(--sc);display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media (min-width:500px){.phone{border-radius:38px;border:8px solid #1E3A40;box-shadow:0 20px 50px rgba(0,0,0,.25)}}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.15rem}
+.seg{display:flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--teal);color:var(--onT)}
+.body{flex:1;overflow-y:auto;padding:4px 18px 18px}
+h1{font-size:1.5rem;margin:2px 0 12px}h2{font-size:1.1rem;margin:18px 0 8px}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.card-t{font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;background:var(--amber);color:var(--onA);min-height:54px;margin-bottom:10px;text-align:center;text-decoration:none}
+.btn.t{background:var(--teal);color:var(--onT)}.btn.o{background:transparent;border:2px solid var(--teal);color:var(--ink)}.btn.r{background:var(--red);color:#fff}
+.btn.s{display:inline-block;width:auto;min-height:44px;padding:8px 14px;font-size:.9rem;margin:0 6px 0 0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{display:flex;align-items:center;gap:14px}
+.ring{width:60px;height:60px;flex:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row>.btn{flex:1;margin:0}.row>.btn.s{flex:none}
+.tabs{display:flex;background:var(--card);border-top:2px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:.68rem;font-weight:700;padding:9px 0 10px;cursor:pointer;position:relative}
+.tabs button.on{color:var(--teal)}.tabs button.on::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--teal)}
+.tabs svg{display:block;margin:0 auto 2px}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:.95rem}
+input,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--teal)}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--line);color:var(--ink);white-space:nowrap}
+.pill.g{background:var(--teal);color:var(--onT)}.pill.rd{background:var(--red);color:#fff}.pill.a{background:var(--amber);color:var(--onA)}
+.hero{background:var(--teal);color:var(--onT);border:0}
+.hero .mut{color:inherit;opacity:.88}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{background:color-mix(in srgb,var(--onT) 18%,transparent);border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700}
+.sos{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:88px;border:0;border-radius:24px;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:1.45rem;cursor:pointer;margin:4px 0 6px;box-shadow:0 6px 0 color-mix(in srgb,var(--red) 55%,#000)}
+.sos:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--red) 55%,#000)}
+.hint{text-align:center;margin-bottom:14px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat .card{margin:0}
+.big{font-size:1.4rem;font-weight:700}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.tl{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.tl:first-of-type{border-top:0;padding-top:4px}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:5px;flex:none;background:var(--amber)}.dot.ok{background:var(--teal)}.dot.bad{background:var(--red)}
+.dots{display:flex;gap:6px;margin:4px 0 14px}.dots span{flex:1;height:6px;border-radius:9px;background:var(--line)}.dots span.on{background:var(--teal)}
+.full{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;background:var(--red);color:#fff}
+.full .n{font-size:4.5rem;font-weight:700;line-height:1}
+.full .btn{background:#fff;color:#7A1C15;max-width:300px}
+.sw{width:54px;height:32px;border-radius:99px;background:var(--line);border:0;position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{background:var(--teal)}.sw[aria-checked=true]::after{left:26px}
+.ico{width:44px;height:44px;border-radius:50%;background:var(--teal);color:var(--onT);display:grid;place-items:center;font-weight:700;flex:none}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;z-index:6;background:var(--ink);color:var(--sc);padding:12px 16px;border-radius:14px;font-weight:700;text-align:center;font-size:.95rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.msgs{display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
+.bub{max-width:82%;padding:9px 12px;border-radius:16px 16px 16px 4px;background:var(--card);border:2px solid var(--line);align-self:flex-start}
+.bub.me{align-self:flex-end;background:var(--teal);color:var(--onT);border-color:var(--teal);border-radius:16px 16px 4px 16px}
+.bub .who{font-size:.78rem;font-weight:700}.bub .tm{font-size:.72rem;opacity:.75;margin-left:6px;font-weight:400}
+.sysm{align-self:center;text-align:center;font-size:.85rem;color:var(--mut);font-weight:700;padding:2px 12px;max-width:90%}
+.qr{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}.qr .btn{margin:0}
+.composer{display:flex;gap:8px;padding:10px 14px;background:var(--card);border-top:2px solid var(--line)}
+.composer input{flex:1}.composer .btn{margin:0;min-height:48px}
+.badge{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:.68rem;display:grid;place-items:center;padding:0 5px}
+.avs{display:flex;padding-left:8px;margin-bottom:8px}.av{width:38px;height:38px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:.8rem;border:3px solid var(--sc);margin-left:-8px}.av.s{background:var(--amber);color:var(--onA)}
+.pulse{animation:p 1.6s infinite}@keyframes p{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}.sw::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="phone" id="ph"></div>
+<script>
+const $=s=>document.querySelector(s);
+const S={scr:'login',tab:'home',mode:'senior',pair:0,edit:null,cd:10,sens:'Medium',notif:{sms:true,push:true},alert:null,big:false,checkin:null,kind:'fall',
+contacts:[{n:'Claire Martin',p:'+33 6 12 34 56 78',r:'Daughter'},{n:'Paul Martin',p:'+33 6 98 76 54 32',r:'Son'},{n:'Dr. Lefèvre',p:'+33 1 23 45 67 89',r:'Doctor'}],
+hist:[{t:'Yesterday, 18:42',k:'Cancelled',d:'Watch dropped on a table'},{t:'Mon, 09:15',k:'False alert',d:'Sat down hard'}],
+meds:[{n:'Blood pressure tablet',t:'08:00',done:null},{n:'Vitamin D',t:'20:00',done:null}],
+prof:{name:'Margaret Dubois',age:'78',allergies:'Penicillin',meds:'Blood pressure tablets'},timer:null,outer:[{n:'Benoît Garnier',r:'Building caretaker',p:'+33 6 55 44 33 22'},{n:'Mme Roux',r:'Neighbour',p:'+33 6 11 22 33 44'}],chat:null,draft:'',sb:false,unread:0,
+dm:{draft:'',msgs:[{w:'Paul Martin',txt:'I’ll come for lunch on Sunday!',t:'Yesterday, 19:20'},{w:'Claire Martin',txt:'Good morning Mum! Did you sleep well?',t:'09:02'},{w:'@senior',txt:'Yes, thank you darling. I’m going to the market.',t:'09:10'}]}};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const logo=`<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--teal)" stroke-width="5"/><path d="M12 21l6 6 11-13" fill="none" stroke="var(--amber)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const hm=()=>new Date().toTimeString().slice(0,5);
+const now=()=>'Today, '+hm();
+const first=()=>E(S.prof.name.split(' ')[0]||'Margaret');
+const svg=(d,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ic={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',contacts:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 14-5 14 0z"/><path d="M17 5a4 4 0 010 6M19 15c3 1 3 4 3 6"/>',history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-6 16-6 16 0z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0"/>',pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/>',steps:'<path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 11-4 0zM20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6C14.6 6 14 7.8 14 9.5c0 3.1 2 5.7 2 8.7V20a2 2 0 104 0z"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',watch:'<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',chat:'<path d="M21 12a8 8 0 01-11.6 7.1L4 21l1.9-5.4A8 8 0 1121 12z"/>'};
+const tabNames={home:'Home',chat:'Chat',contacts:'Contacts',history:'History',profile:'Profile',settings:'Settings'};
+const ring=c=>`<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="${c}" stroke-width="8"/><path d="M20 33l9 9 16-19" fill="none" stroke="var(--amber)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const mapSvg=`<svg viewBox="0 0 330 200" style="width:100%;border-radius:14px;border:2px solid var(--line);background:var(--card)" role="img" aria-label="Map showing the last known position"><rect width="330" height="200" fill="var(--sc)"/><path d="M0 60h330M0 140h330M80 0v200M220 0v200M0 190L330 20" stroke="var(--line)" stroke-width="12" fill="none"/><rect x="95" y="75" width="40" height="50" fill="var(--line)" rx="6"/><rect x="235" y="10" width="60" height="40" fill="var(--line)" rx="6"/><circle cx="160" cy="100" r="30" fill="var(--red)" opacity=".18" class="pulse"/><circle cx="160" cy="100" r="11" fill="var(--red)" stroke="#fff" stroke-width="4"/></svg>`;
+const today=()=>new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+
+function shell(inner,tabs=true,foot=''){
+ $('#ph').innerHTML=`<div class="top"><div class="brand">${logo}SecurWear</div>${tabs?`<div class="seg" role="group" aria-label="View as"><button data-a="mode" data-v="senior" class="${S.mode=='senior'?'on':''}" aria-pressed="${S.mode=='senior'}">Senior</button><button data-a="mode" data-v="family" class="${S.mode=='family'?'on':''}" aria-pressed="${S.mode=='family'}">Family</button></div>`:''}</div><div class="body" id="body">${inner}</div>${foot}`+
+ (tabs?`<nav class="tabs" aria-label="Main">${Object.keys(tabNames).map(k=>`<button data-a="tab" data-v="${k}" class="${S.tab==k?'on':''}" ${S.tab==k?'aria-current="page"':''}>${svg(ic[k],24)}${tabNames[k]}${k=='chat'&&S.unread?`<span class="badge" aria-label="${S.unread} new">${S.unread}</span>`:''}</button>`).join('')}</nav>`:'');
+}
+const views={
+login(){return `<div style="text-align:center;margin-top:20px">${ring('var(--teal)')}<h1>Welcome to SecurWear</h1><p class="mut">The smart watch that calls your family when you fall. Sign in to link your watch and your emergency contacts.</p></div><label for="em">Email</label><input id="em" type="email" value="margaret@example.com" autocomplete="email"><label for="pw">Password</label><input id="pw" type="password" value="password" autocomplete="current-password"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="cs" checked style="width:24px;margin-top:2px"> I agree to the processing of my health and location data to send alerts (GDPR).</label><button class="btn t" data-a="login" style="margin-top:14px">Sign in</button>`},
+pair(){const st=[['Turn on your watch','Hold the side button for 3 seconds until the SecurWear logo appears.'],['Bring it close','Keep the watch within 1 metre of this phone and turn on Bluetooth.'],['Connect','Select “SecurWear-A12” below to pair.']];
+ return `<h1>Pair your watch</h1><div class="dots" aria-hidden="true">${[0,1,2].map(i=>`<span class="${i<=S.pair?'on':''}"></span>`).join('')}</div><p class="mut">Step ${S.pair+1} of 3</p><div class="card"><div style="color:var(--teal);margin-bottom:6px">${svg(ic.watch,40)}</div><h2 style="margin-top:0">${st[S.pair][0]}</h2><p>${st[S.pair][1]}</p>${S.pair==2?`<div class="row card" style="margin:0"><b>SecurWear-A12</b><span class="pill g">Ready</span></div>`:''}</div><button class="btn t" data-a="pnext">${S.pair==2?'Connect watch':'Next'}</button>${S.pair>0?`<button class="btn o" data-a="pback">Back</button>`:''}`},
+home(){return S.mode=='family'?familyHome():seniorHome()},
+chat(){const sen=S.prof.name,people=[{n:sen,s:1},...S.contacts.map(c=>({n:c.n}))],ini=n=>E(n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase());
+ const qr=S.mode=='senior'?['I’m fine','Can someone call me?','I need help']:['How are you today?','Did you take your medication?','I’ll call you tonight'];
+ return `<h1>Family chat</h1><div class="avs" aria-hidden="true">${people.map(p=>`<span class="av ${p.s?'s':''}">${ini(p.n)}</span>`).join('')}</div><p class="mut">Private circle: ${E(sen.split(' ')[0])} and ${S.contacts.length} emergency contacts. You are ${E(myName())}.</p>
+ <div class="msgs" role="log" aria-live="polite">${S.dm.msgs.map(m=>m.w=='sys'?`<div class="sysm">${E(m.txt)}</div>`:`<div class="bub ${isMe(m.w)?'me':''}"><div class="who">${isMe(m.w)?'You':E(dname(m.w))}<span class="tm">${m.t}</span></div><div>${E(m.txt)}</div></div>`).join('')}</div>
+ <div class="qr" aria-label="Quick replies">${qr.map((x,i)=>`<button class="btn s ${S.mode=='senior'&&i==2?'r':'o'}" data-a="qr" data-v="${i}">${x}</button>`).join('')}</div>`},
+alert(){const a=S.alert,p=S.prof;return `<button class="btn s o" data-a="back">‹ Back</button><h1 style="margin-top:12px">${a.kind=='sos'?'SOS alert':'Fall alert'}</h1><p class="mut">${a.t} · Position from the watch GPS</p>${mapSvg}<p class="mut" style="margin-top:8px">12 Rue des Lilas (approx.)</p><a class="btn t" href="tel:" data-a="call">Call ${first()}</a><button class="btn" data-a="seen" ${a.seen?'disabled':''}>${a.seen?'You confirmed: I’ve seen the alert':'I’ve seen the alert'}</button><button class="btn r" data-a="call112">Call emergency services (112)</button><div class="card"><div class="card-t">${svg(ic.plus)}Medical info for the emergency services</div><div class="row" style="margin-top:8px"><span class="mut">Age</span><b>${E(p.age)}</b></div><div class="row" style="margin-top:6px"><span class="mut">Allergies</span><b>${E(p.allergies)}</b></div><div class="row" style="margin-top:6px"><span class="mut">Medication</span><b>${E(p.meds)}</b></div></div>${chatHtml()}`},
+contacts(){const c=S.contacts;if(S.edit!==null){const e=S.edit>=0?c[S.edit]:{n:'',p:'',r:''};return `<h1>${S.edit>=0?'Edit contact':'New contact'}</h1><label for="cn">Name</label><input id="cn" value="${E(e.n)}"><label for="cp">Phone</label><input id="cp" type="tel" value="${E(e.p)}"><label for="cr">Relation</label><input id="cr" value="${E(e.r)}"><button class="btn t" data-a="csave" style="margin-top:14px">Save contact</button><button class="btn o" data-a="ccancel">Cancel</button>`}
+ return `<h1>Emergency contacts</h1><p class="mut">They are alerted in this order. ${c.length} of 5.</p>${c.map((x,i)=>`<div class="card"><div class="row" style="justify-content:flex-start;gap:12px"><span class="ico">${i+1}</span><div><b>${E(x.n)}</b><div class="mut">${E(x.r)} · ${E(x.p)}</div></div></div><div style="margin-top:10px"><button class="btn s o" data-a="up" data-v="${i}" ${i==0?'disabled':''} aria-label="Move ${E(x.n)} up">↑</button><button class="btn s o" data-a="down" data-v="${i}" ${i==c.length-1?'disabled':''} aria-label="Move ${E(x.n)} down">↓</button><button class="btn s o" data-a="cedit" data-v="${i}">Edit</button><button class="btn s o" data-a="cdel" data-v="${i}">Delete</button></div></div>`).join('')}<button class="btn t" data-a="cadd" ${c.length>=5?'disabled':''}>${c.length>=5?'Maximum reached (5)':'Add a contact'}</button><h2>Extended circle</h2><p class="mut">Second alert, sent only if nobody in the main circle can go.</p>${S.outer.map(o=>`<div class="card"><b>${E(o.n)}</b><div class="mut">${E(o.r)} · ${E(o.p)}</div></div>`).join('')}`},
+history(){const cls={'Alert sent':'rd','Escalated':'rd','Check-in':'g','Medication':'g'};return `<h1>History</h1>${S.hist.length?S.hist.map(h=>`<div class="card"><div class="row"><b>${h.t}</b><span class="pill ${cls[h.k]||''}">${h.k}</span></div><div class="mut" style="margin-top:4px">${E(h.d)}</div></div>`).join(''):'<p class="mut">No events yet.</p>'}`},
+profile(){const p=S.prof;return `<h1>Senior profile</h1><p class="mut">Shown to your contacts and to emergency services during an alert.</p><label for="pn">Name</label><input id="pn" value="${E(p.name)}"><label for="pa">Age</label><input id="pa" value="${E(p.age)}" inputmode="numeric"><label for="pl">Allergies</label><input id="pl" value="${E(p.allergies)}"><label for="pm">Medication</label><input id="pm" value="${E(p.meds)}"><button class="btn t" data-a="psave" style="margin-top:14px">Save profile</button>`},
+settings(){const sw=(k,l,on,a='sw')=>`<div class="row" style="margin:10px 0"><span>${l}</span><button class="sw" role="switch" aria-checked="${on}" aria-label="${l}" data-a="${a}" data-v="${k}"></button></div>`;
+ return `<h1>Settings</h1><div class="card"><h2 style="margin-top:0">Fall detection</h2><label for="sens">Sensitivity: ${S.sens}</label><input id="sens" type="range" min="0" max="2" value="${['Low','Medium','High'].indexOf(S.sens)}"><p class="mut">Higher catches more falls but may cause more false alarms.</p><label for="cdr">Countdown: ${S.cd} seconds</label><input id="cdr" type="range" min="5" max="30" step="5" value="${S.cd}"></div><div class="card"><h2 style="margin-top:0">Notifications</h2>${sw('sms','Send SMS to contacts',S.notif.sms)}${sw('push','Send push notifications',S.notif.push)}</div><div class="card"><h2 style="margin-top:0">Display</h2>${sw('big','Large text',S.big,'big')}${sw('dark','Dark mode',dk(),'dark')}</div><button class="btn o" data-a="export">Download my data</button><button class="btn o" data-a="logout">Sign out</button><button class="btn r" data-a="delacc">Delete my account</button>`}};
+
+function seniorHome(){
+ const m=S.meds;
+ return `<p class="mut" style="margin:0">${today()}</p><h1>Hello, ${first()}</h1>
+ <div class="card hero"><div class="status">${ring('var(--onT)')}<div><b style="font-size:1.3rem">All is well</b><div class="mut">Your watch is protecting you</div></div></div><div class="chips"><span class="chip">Watch connected</span><span class="chip">Battery 72%</span><span class="chip">Synced 2 min ago</span></div></div>
+ <button class="sos" data-a="sos">${svg(ic.bell,32)}SOS · Call for help</button><p class="mut hint">Or hold the button on your watch for 3 seconds</p>
+ ${S.checkin?`<div class="card row"><div><div class="card-t">${svg(ic.sun)}Daily check-in</div><div class="mut">You told your family you’re fine at ${S.checkin}</div></div><span class="pill g">Done</span></div>`:`<div class="card"><div class="card-t">${svg(ic.sun)}How are you today?</div><p class="mut">Your family will see your answer.</p><div class="row"><button class="btn t" data-a="checkin">I’m fine</button><button class="btn o" data-a="sos">I need help</button></div></div>`}
+ <div class="card"><div class="card-t">${svg(ic.pill)}Medication today</div>${m.map((x,i)=>`<div class="row" style="margin-top:10px"><div><div>${E(x.n)}</div><div class="mut">${x.done?'Taken at '+x.done:'Due at '+x.t}</div></div>${x.done?'<span class="pill g">Taken</span>':`<button class="btn s t" data-a="med" data-v="${i}" style="margin:0">Mark taken</button>`}</div>`).join('')}</div>
+ <div class="stat"><div class="card"><div class="card-t mut">${svg(ic.steps,18)}Steps</div><div class="big">3,240</div><div class="bar"><i style="width:65%"></i></div><div class="mut" style="margin-top:4px">Goal 5,000</div></div><div class="card"><div class="card-t mut">${svg(ic.heart,18)}Heart rate</div><div class="big">72 bpm</div><div class="mut" style="margin-top:8px">Normal range</div></div></div>
+ <button class="btn o" data-a="tab" data-v="chat">Message my family</button><div class="card" style="border-style:dashed"><b>Demo</b><p class="mut">No real watch here. Use this button to test a fall alert.</p><button class="btn r" data-a="fall" style="margin:0">Simulate a fall</button></div>`}
+
+function familyHome(){
+ const a=S.alert,n=first(),m=S.meds;
+ const tl=(ok,t,d)=>`<div class="tl"><span class="dot ${ok}"></span><div><b>${t}</b><div class="mut">${d}</div></div></div>`;
+ return `<p class="mut" style="margin:0">${today()}</p><h1>${n}’s day</h1>
+ ${a&&!a.seen?`<div class="card" style="border-color:var(--red)"><span class="pill rd">${a.kind=='sos'?'SOS alert':'Fall alert'}</span><h2>${n} ${a.kind=='sos'?'pressed the SOS button':'may have fallen'}</h2><p class="mut">${a.t}</p><button class="btn r" data-a="openalert">Open alert</button></div>`:`<div class="card hero"><div class="status">${ring('var(--onT)')}<div><b style="font-size:1.3rem">${n} is safe</b><div class="mut">${a?'Alert acknowledged at '+a.t.replace('Today, ',''):'No alert today'}</div></div></div></div>`}
+ <div class="card"><div class="card-t">Today</div>
+ ${tl(S.checkin?'ok':'',S.checkin?'Checked in: “I’m fine”':'No check-in yet',S.checkin?'At '+S.checkin:'Usually around 9:00')}
+ ${m.map(x=>tl(x.done?'ok':'',x.n,x.done?'Taken at '+x.done:'Due at '+x.t)).join('')}
+ ${tl('ok','3,240 steps','65% of the daily goal')}
+ ${a?tl(a.seen?'ok':'bad',a.kind=='sos'?'SOS alert':'Fall alert',a.t.replace('Today, ','At ')):''}</div>
+ <div class="card"><div class="card-t">${svg(ic.pin)}Last known position</div><p class="mut" style="margin:0">Home · 12 Rue des Lilas · 2 min ago</p></div>
+ <div class="card"><div class="row"><span class="card-t" style="margin:0">${svg(ic.watch)}Watch</span><span class="pill g">Connected</span></div><div class="row" style="margin-top:8px"><span>Battery</span><b>72%</b></div><div class="bar"><i style="width:72%"></i></div></div>
+ <a class="btn t" href="tel:" data-a="call">Call ${n}</a><button class="btn o" data-a="tab" data-v="chat">Open family chat</button><button class="btn o" data-a="openalert" ${a?'':'disabled'}>View last alert</button>`}
+
+const myName=()=>S.mode=='senior'?S.prof.name:(S.contacts[0]?S.contacts[0].n:'Family');
+const isMe=w=>S.mode=='senior'?w=='@senior':w==myName();
+const dname=w=>w=='@senior'?S.prof.name.split(' ')[0]:w;
+const composer=()=>`<div class="composer"><input id="dm" aria-label="Message" placeholder="Write a message" value="${E(S.dm.draft)}" autocomplete="off"><button class="btn s t" data-a="dsend">Send</button></div>`;
+function updBadge(){const b=document.querySelector('[data-a=tab][data-v=chat]');if(!b)return;let s=b.querySelector('.badge');if(!s){s=document.createElement('span');s.className='badge';b.appendChild(s)}s.textContent=S.unread}
+function postDm(w,txt){S.dm.msgs.push({w,txt,t:hm()});if(S.scr=='app'&&S.tab=='chat'){const f=document.activeElement&&document.activeElement.id=='dm';S.sb=true;render();if(f)$('#dm').focus()}else{S.unread++;updBadge()}}
+function autoReply(txt){const l=txt.toLowerCase();let w,r;
+ if(S.mode=='senior'){w=S.contacts[0]?S.contacts[0].n:'Family';r=/help|call/.test(l)?'Of course Mum, I’m calling you right now.':['That’s great, Mum!','Thanks for letting us know.','Lovely! Talk tonight.'][S.dm.msgs.length%3]}
+ else{w='@senior';r=/medic|pill|tablet/.test(l)?'Yes, I took it this morning.':/how are/.test(l)?'All is well, thank you darling.':['Thank you, see you soon.','That’s kind of you.','Perfect, talk later!'][S.dm.msgs.length%3]}
+ setTimeout(()=>postDm(w,r),2500)}
+function sendDm(txt){S.dm.draft='';postDm(S.mode=='senior'?'@senior':myName(),txt);autoReply(txt)}
+const dk=()=>{const r=document.documentElement;return r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+function render(){
+ if(S.scr=='login')return shell(views.login(),false);
+ if(S.scr=='pair')return shell(views.pair(),false);
+ const sc=$('#body')?$('#body').scrollTop:0;shell(S.scr=='alert'?views.alert():views[S.tab](),true,S.scr!='alert'&&S.tab=='chat'?composer():'');$('#body').scrollTop=S.sb?1e5:sc;S.sb=false;
+}
+function toast(msg){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;$('#ph').appendChild(t);setTimeout(()=>t.remove(),2600)}
+function countdown(kind){
+ if(document.querySelector('.full'))return;
+ S.kind=kind;let c=S.cd;const tot=S.cd,L=439.8;
+ const el=document.createElement('div');el.className='full';el.setAttribute('role','alertdialog');el.setAttribute('aria-label',kind=='sos'?'Calling for help':'Fall detected');
+ el.innerHTML=`<p style="font-size:1.3rem"><b>${kind=='sos'?'Calling for help':'Fall detected'}</b></p><div style="position:relative;width:180px;height:180px;margin:6px 0 16px"><svg viewBox="0 0 160 160" width="180" height="180" style="transform:rotate(-90deg)" aria-hidden="true"><circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10"/><circle id="arc" cx="80" cy="80" r="70" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/></svg><div class="n" id="cn2" style="position:absolute;inset:0;display:grid;place-items:center">${c}</div></div><p>Alerting your contacts in <span id="cs2">${c}</span> seconds</p><button class="btn" data-a="ok" autofocus>${kind=='sos'?'Cancel, I’m OK':'I’m OK'}</button>`;
+ $('#ph').appendChild(el);el.querySelector('button').focus();
+ S.timer=setInterval(()=>{c--;$('#cn2').textContent=c;$('#cs2').textContent=c;$('#arc').style.strokeDashoffset=L*(1-c/tot);if(c<=0){clearInterval(S.timer);el.remove();sent(kind)}},1000)}
+function sent(kind){S.alert={t:now(),seen:false,kind};startChat();postDm('sys',(kind=='sos'?'SOS':'Fall')+' alert sent at '+hm()+'. Open the alert to see the position and coordinate.');S.hist.unshift({t:now(),k:'Alert sent',d:(kind=='sos'?'SOS button pressed · ':'Fall detected · ')+'GPS position sent to '+S.contacts.length+' contacts'});
+ const el=document.createElement('div');el.className='full';el.style.background='var(--teal)';el.style.color='var(--onT)';el.setAttribute('role','alertdialog');
+ el.innerHTML=`<p><b style="font-size:1.4rem">Alert sent</b></p><p>${S.notif.sms?'SMS':''}${S.notif.sms&&S.notif.push?' and ':''}${S.notif.push?'push notification':''} with your GPS position sent to:</p><div style="text-align:left;margin-bottom:18px">${S.contacts.map(c=>`<div>✔ ${E(c.n)}</div>`).join('')}</div><p>Stay calm. A family chat is open so they can decide who comes to you.</p><button class="btn" style="background:#fff;color:#14504B" data-a="tofam">See the family view</button>`;$('#ph').appendChild(el);el.querySelector('button').focus()}
+function upd(){if(S.scr=='alert')render()}
+function say(w,txt,me){S.chat.msgs.push({w,txt,me,t:hm()});S.sb=true;upd()}
+function startChat(){(S.chat?S.chat.tm:[]).forEach(clearTimeout);S.chat={msgs:[],st:{},esc:false,helper:null,tm:[]};S.draft='';
+ say('sys',(S.alert.kind=='sos'?'SOS alert':'Fall alert')+' for '+S.prof.name.split(' ')[0]+'. Can someone go to her? Please answer below.');
+ const no=['Sorry, I’m too far away to go.','I can’t, I’m at work and can’t leave.','I’m not able to go right now.'];
+ S.contacts.slice(1).forEach((x,i)=>S.chat.tm.push(setTimeout(()=>answer(x.n,false,no[i%3]),4000+i*4000)));
+ S.chat.tm.push(setTimeout(()=>{const k=S.chat;if(!k.helper&&!k.esc){say('sys','Nobody answered in time (45 s in this demo).');escalate()}},45000))}
+function answer(n,can,txt){const k=S.chat;if(!k||k.st[n]!==undefined||k.esc||k.helper)return;k.st[n]=can;say(n,txt||(can?'I can go, I’m on my way.':'Sorry, I can’t go.'),n==S.contacts[0].n);check()}
+function check(){const k=S.chat,c=S.contacts,y=c.find(x=>k.st[x.n]===true);
+ if(y){k.helper=y.n;say('sys','✔ '+y.n+' is going to '+S.prof.name.split(' ')[0]+'. Help is on the way.');return}
+ if(c.every(x=>k.st[x.n]===false))escalate()}
+function escalate(){const k=S.chat;if(k.esc||k.helper)return;k.esc=true;
+ say('sys','Nobody in the main circle can go. A second alert was sent to the extended circle: '+S.outer.map(o=>o.n+' ('+o.r+')').join(', ')+'.');
+ S.hist.unshift({t:now(),k:'Escalated',d:'Second alert sent to the extended circle'});
+ k.tm.push(setTimeout(()=>{const o=S.outer[0];k.helper=o.n;say(o.n,'I got the alert. I have the key, I’m going up now.');say('sys','✔ '+o.n+' is going to '+S.prof.name.split(' ')[0]+'. Help is on the way.')},4000))}
+function chatHtml(){const k=S.chat;if(!k)return'';const me=S.contacts[0].n,off=k.st[me]!==undefined||k.helper||k.esc?'disabled':'';
+ const bn=k.helper?`<span class="pill g">Help is on the way: ${E(k.helper)}</span>`:k.esc?`<span class="pill rd">Extended circle alerted</span>`:`<span class="pill a">Waiting for someone to confirm</span>`;
+ return `<h2>Family chat</h2><p class="mut">You are ${E(me)}. Say if you can go to ${first()}.</p><div class="card" style="padding:12px"><div style="margin-bottom:10px">${bn}</div>${k.msgs.map(m=>m.w=='sys'?`<p class="mut" style="text-align:center;font-weight:700">${E(m.txt)}</p>`:`<div style="display:flex;justify-content:${m.me?'flex-end':'flex-start'};margin-bottom:8px"><div style="max-width:84%;padding:8px 12px;border-radius:14px;background:${m.me?'var(--teal)':'var(--sc)'};color:${m.me?'var(--onT)':'var(--ink)'}"><b style="font-size:.8rem">${m.me?'You':E(m.w)}</b> <span style="font-size:.75rem;opacity:.8">${m.t}</span><div>${E(m.txt)}</div></div></div>`).join('')}</div><div class="row" style="margin-bottom:10px"><button class="btn t" data-a="can" ${off}>I can go</button><button class="btn o" data-a="cant" ${off}>I can’t go</button></div><div class="row"><input id="cm" aria-label="Message" placeholder="Write a message" value="${E(S.draft)}"><button class="btn s t" data-a="send" style="margin:0">Send</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,C=S.contacts,val=id=>$(id)?.value;let msg='';
+ if(a=='mode'){S.mode=v;S.scr='app';S.tab='home'}
+ else if(a=='tab'){S.tab=v;S.scr='app';S.edit=null;if(v=='chat'){S.unread=0;S.sb=true}}
+ else if(a=='dsend'){const t=($('#dm').value||'').trim();if(!t){$('#dm').focus();return}sendDm(t);$('#dm').focus();return}
+ else if(a=='qr'){if(S.mode=='senior'&&v=='2'){countdown('sos');return}sendDm(b.textContent);return}
+ else if(a=='login'){if(!$('#cs').checked){toast('Please accept the data consent to continue.');return}S.scr='pair'}
+ else if(a=='pnext'){if(S.pair<2)S.pair++;else{S.scr='app';S.tab='home';msg='Watch connected. You are protected.'}}
+ else if(a=='pback'){if(S.pair>0)S.pair--}
+ else if(a=='fall'){countdown('fall');return}
+ else if(a=='sos'){countdown('sos');return}
+ else if(a=='ok'){clearInterval(S.timer);S.hist.unshift({t:now(),k:'Cancelled',d:S.kind=='sos'?'SOS cancelled before sending':'You tapped “I’m OK”'});document.querySelector('.full').remove();S.tab='history';S.scr='app';msg='Alert cancelled. Nobody was disturbed.'}
+ else if(a=='checkin'){S.checkin=hm();S.hist.unshift({t:now(),k:'Check-in',d:'Said “I’m fine” to the family'});msg='Thank you! Your family can see you’re fine.';postDm('sys',S.prof.name.split(' ')[0]+' checked in: “I’m fine”')}
+ else if(a=='med'){const m=S.meds[+v];m.done=hm();S.hist.unshift({t:now(),k:'Medication',d:m.n+' taken'});msg=m.n+' marked as taken.';postDm('sys',S.prof.name.split(' ')[0]+' took: '+m.n)}
+ else if(a=='tofam'){S.mode='family';S.scr='alert'}
+ else if(a=='openalert'){S.scr='alert'}else if(a=='back'){S.scr='app'}
+ else if(a=='seen'){S.alert.seen=true;msg='Your family knows you’ve seen the alert.'}
+ else if(a=='can'){answer(S.contacts[0].n,true)}else if(a=='cant'){answer(S.contacts[0].n,false)}
+ else if(a=='send'){const t=($('#cm').value||'').trim();if(!t)return;S.draft='';say(S.contacts[0].n,t,true)}
+ else if(a=='call'){e.preventDefault();toast('Calling '+S.prof.name.split(' ')[0]+'… (demo)');return}
+ else if(a=='call112'){toast('Calling emergency services… (demo)');return}
+ else if(a=='up'||a=='down'){const i=+v,j=a=='up'?i-1:i+1;[C[i],C[j]]=[C[j],C[i]]}
+ else if(a=='cdel'){if(confirm('Delete '+C[v].n+'?'))C.splice(v,1)}
+ else if(a=='cedit'){S.edit=+v}else if(a=='cadd'){S.edit=-1}else if(a=='ccancel'){S.edit=null}
+ else if(a=='csave'){const n=val('#cn').trim();if(!n){$('#cn').focus();return}const o={n,p:val('#cp'),r:val('#cr')};S.edit>=0?C[S.edit]=o:C.push(o);S.edit=null;msg='Contact saved.'}
+ else if(a=='psave'){S.prof={name:val('#pn'),age:val('#pa'),allergies:val('#pl'),meds:val('#pm')};msg='Profile saved.'}
+ else if(a=='sw'){S.notif[v]=!S.notif[v]}
+ else if(a=='big'){S.big=!S.big;document.documentElement.style.fontSize=S.big?'18.5px':''}
+ else if(a=='dark'){document.documentElement.dataset.theme=dk()?'light':'dark'}
+ else if(a=='export'){msg='Your data export will be sent to your email (demo).'}
+ else if(a=='logout'){S.scr='login';S.pair=0}
+ else if(a=='delacc'){if(confirm('Delete your account and all your data? This cannot be undone.')){S.scr='login';S.pair=0}}
+ render();if(msg)toast(msg)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='dm'){e.preventDefault();$('[data-a=dsend]').click()}});
+document.addEventListener('input',e=>{if(e.target.id=='dm')S.dm.draft=e.target.value;if(e.target.id=='cm')S.draft=e.target.value;if(e.target.id=='sens'){S.sens=['Low','Medium','High'][e.target.value];e.target.previousElementSibling.textContent='Sensitivity: '+S.sens}
+ if(e.target.id=='cdr'){S.cd=+e.target.value;e.target.previousElementSibling.textContent='Countdown: '+S.cd+' seconds'}});
+render();
+</script>
+</body>
+</html>
